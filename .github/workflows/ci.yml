@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate static site and vercel.json
+        run: |
+          python3 -m json.tool vercel.json > /dev/null
+          test -f public/index.html
+          grep -qi '<title>' public/index.html
