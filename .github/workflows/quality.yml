@@ -1,0 +1,19 @@
+name: Quality
+
+on:
+  push:
+    branches: [main, feature/cellar-project-guide, feature/professional-upgrade-2027]
+  pull_request:
+
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify required entry points
+        run: |
+          test -f public/index.html
+          test -f public/assets/app.js
+          test -f public/assets/styles.css
+          grep -q "BuildClinic by Cellar" public/index.html
+          grep -q "buildclinic.vercel.app" README.md
