@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://buildclinic.vercel.app/sitemap.xml

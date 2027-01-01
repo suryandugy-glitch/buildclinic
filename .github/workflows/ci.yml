@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "feature/**"]
   pull_request:
     branches: [main]
 
@@ -13,9 +13,25 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - name: Check out repository
+        uses: actions/checkout@v5
+
       - name: Validate static site and vercel.json
         run: |
           python3 -m json.tool vercel.json > /dev/null
           test -f public/index.html
           grep -qi '<title>' public/index.html
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check browser script syntax
+        run: |
+          node --check public/assets/diagnostics.js
+          node --check public/assets/report.js
+          node --check public/assets/app.js
+
+      - name: Run unit, contract, and UI-flow tests
+        run: node --test --test-reporter=spec
